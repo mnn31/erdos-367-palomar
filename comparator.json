@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos367.erdos_367.variants.higher_full_parts_even",
+    "Erdos367.erdos_367.variants.higher_full_parts_abc_two",
+    "Erdos367.erdos_367.variants.five_full_lower",
+    "Erdos367.erdos_367.variants.three_full_lower",
+    "Erdos367.erdos_367.variants.odd_full_lower"
+  ],
+  "definition_names": [
+    "Erdos367.B",
+    "ABC.radical",
+    "ABC.abcConjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

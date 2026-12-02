@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 367: exponents for products of r-full parts"
+  description: >-
+    Erdős Problem 367 concerns the r-full part B_r(m) of an integer m (the product of the prime
+    powers p^a exactly dividing m with a at least r) and asks how large the product of B_r(m) over
+    k consecutive integers m can be. This formalization proves that for every k at least 2 there
+    are infinitely many n with the product at least n^(theta - epsilon), for theta = r/(r-1) when
+    r is even, theta = 3/2 when r = 3, theta = 5/4 when r = 5, and theta = 1 + (r^2+1)/(r(r^2-r+1))
+    for every odd r at least 5. It also proves, assuming the abc conjecture, that for k = 2 no
+    exponent above r/(r-1) occurs, so under abc the exponent for k = 2 is exactly r/(r-1) for
+    r = 3, r = 5 and every even r. The constructions use the iteration z -> 2z^r - 1 for even r,
+    polynomial identities evaluated along Pell equation orbits for r = 3 and 5, and Langevin's
+    interpolation polynomial with a Hensel lift for odd r.
+  authors:
+    - "Manan Gupta"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Manan Gupta"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11D09"]
+
+sources:
+  - title: "Lower bounds for products of r-full parts of consecutive integers"
+    type: original-proof
+    relationship: other
+    note: >-
+      The lower bounds are first presented in this formalization and in the accompanying
+      formal-conjectures pull request (google-deepmind/formal-conjectures#8897). A literature check
+      (the problem page and forum, Hughes's repository, the papers below) found no earlier
+      statement of them. Hughes's paper on this problem is not public and could not be checked.
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors:
+      - "P. Erdős"
+      - "R. L. Graham"
+    type: book
+    location: "L'Enseignement Mathématique (1980)"
+    relationship: background
+    note: "Source of the question recorded as Erdős Problem 367."
+  - title: "Erdős Problem 367 forum thread"
+    contributors:
+      - name: "S. D. Hughes"
+        role: "previous exponents (r+1)/r^2 and the abc upper bound for r = 2, 3; Schur-Hensel step"
+    type: web discussion
+    location: "https://www.erdosproblems.com/forum/thread/367"
+    relationship: background
+    note: "The previous best exponents and the Hensel step used in the odd case."
+  - title: "On the power-free parts of consecutive integers"
+    authors:
+      - "B. M. M. de Weger"
+      - "C. E. van de Woestijne"
+    type: article
+    location: "Acta Arith. 90 (1999), 387-395, Prop. 3.3"
+    relationship: background
+    note: "The abc upper bound argument is known in substance from here and from Shorey and Tijdeman (Thm 8.1(a))."
+  - title: "Équations diophantiennes polynomiales à hautes multiplicités"
+    authors:
+      - "M. Langevin"
+    type: article
+    location: "J. Théor. Nombres Bordeaux 13 (2001), 211-226, Théorèmes 2 and 3"
+    relationship: background
+    note: "The interpolation polynomial used in the odd case."
+  - title: "Arithmetic properties of blocks of consecutive integers"
+    authors:
+      - "T. N. Shorey"
+      - "R. Tijdeman"
+    type: preprint
+    id: "arXiv:1612.05438"
+    relationship: background
+    note: "Eq. (14) and Theorem 8.1(a): the abc upper bound in substance."
+
+related_formalizations:
+  - id: "https://github.com/mnn31/erdos-lean/tree/4d577d5396eefc68a6a13e6472fa298484608a5a/ErdosLean"
+    relationship: supersedes
+    note: "The same proofs (Erdos367EvenR.lean, Erdos367OddR5.lean) on Lean 4.33.1, importing formal-conjectures."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/367.lean"
+    relationship: other
+    note: "The definition B and the five statements are copied from this file and PR #8897; ABC.abc is written out as ABC.abcConjecture."
+
+status:
+  scope: >-
+    Formalized: the five theorems in Challenge.lean. The abc upper bound is proved only for
+    k = 2 and only as a conditional statement with the abc conjecture as a hypothesis. Not
+    formalized or claimed: the sharp exponent r/(r-1) for odd r at least 7, the abc upper bound
+    for k at least 3, and the main question of Erdős Problem 367 (r = 2), which remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Proofs and Lean formalization assisted with Claude (Anthropic): agents proposed the
+        constructions and wrote the Lean proofs; separate agent referees checked the mathematics
+        and the literature.
+      cost:
+        wall_time: "about two days of agent runs"
+        spend_usd: "subscription-based"
+        hardware: "API-only, plus a local machine for Lean builds"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    Manan Gupta selected the problem, directed the work, checked the build and axioms, and is
+    responsible for this submission.
+
+fidelity:
+  divergences: >-
+    The abc conjecture is a theorem with sorry in formal-conjectures; here it is the Prop
+    ABC.abcConjecture with the identical body, taken as a hypothesis.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "none"
+  notes: >-
+    Three independent agent referees (logic, sources, novelty) checked each result. The
+    formal-conjectures statements were approved by a reviewer on PR #8897.
+
+alignment:
+  namespace: "Erdos367"
+  statements:
+    - source: "Even r, exponent r/(r-1)"
+      lean: "Erdos367.erdos_367.variants.higher_full_parts_even"
+      module: "Challenge"
+      status: "proved"
+      note: "Every even r and k at least 2."
+    - source: "abc upper bound for k = 2"
+      lean: "Erdos367.erdos_367.variants.higher_full_parts_abc_two"
+      module: "Challenge"
+      status: "proved"
+      note: "Conditional on ABC.abcConjecture."
+    - source: "r = 5, exponent 5/4"
+      lean: "Erdos367.erdos_367.variants.five_full_lower"
+      module: "Challenge"
+      status: "proved"
+      note: "Every k at least 2."
+    - source: "r = 3, exponent 3/2"
+      lean: "Erdos367.erdos_367.variants.three_full_lower"
+      module: "Challenge"
+      status: "proved"
+      note: "Every k at least 2."
+    - source: "odd r at least 5"
+      lean: "Erdos367.erdos_367.variants.odd_full_lower"
+      module: "Challenge"
+      status: "proved"
+      note: "Exponent 1 + (r^2+1)/(r(r^2-r+1))."
+
+acknowledgements: "Built on Mathlib. The statements follow the formal-conjectures project."
