@@ -97,7 +97,7 @@ automation:
       models: ["Claude Opus"]
       framework: "Claude Code"
       tool_setup: >-
-        Proofs and Lean formalization assisted with Claude (Anthropic): agents proposed the
+        AI agents proposed the
         constructions and wrote the Lean proofs; separate agent referees checked the mathematics
         and the literature.
       cost:

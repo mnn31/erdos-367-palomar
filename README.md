@@ -23,8 +23,6 @@ The definitions and statements are copied from
 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/367.lean),
 with the abc conjecture written out as the Prop `ABC.abcConjecture`.
 
-Proofs and Lean formalization assisted with Claude (Anthropic).
-
 ## Building
 
 ```bash
