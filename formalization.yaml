@@ -29,8 +29,8 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      The lower bounds are first presented in this formalization and in the accompanying
-      formal-conjectures pull request (google-deepmind/formal-conjectures#8897). A literature check
+      The lower bounds are first presented in this formalization; the statements are also proposed
+      to formal-conjectures in google-deepmind/formal-conjectures#8897. A literature check
       (the problem page and forum, Hughes's repository, the papers below) found no earlier
       statement of them. Hughes's paper on this problem is not public and could not be checked.
   - title: "Old and New Problems and Results in Combinatorial Number Theory"
@@ -119,9 +119,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "none"
-  notes: >-
-    Three independent agent referees (logic, sources, novelty) checked each result. The
-    formal-conjectures statements were approved by a reviewer on PR #8897.
+  notes: "Separate AI agent referees (logic, sources, novelty) checked the mathematics before formalization. No human has reviewed this package; correctness of the Lean proof rests on the Lean kernel and Comparator."
 
 alignment:
   namespace: "Erdos367"
