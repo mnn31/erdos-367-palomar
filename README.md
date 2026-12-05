@@ -8,8 +8,10 @@ that for every `k ≥ 2` there are infinitely many `n` with `∏_{n ≤ m < n+k}
 - `θ = 3/2` for `r = 3` and `θ = 5/4` for `r = 5`,
 - `θ = 1 + (r² + 1)/(r(r² - r + 1))` for every odd `r ≥ 5`,
 
-For `r = 2` this is the classical Pell construction. Under the abc conjecture these exponents are
-best possible for `k = 2` (de Weger and van de Woestijne); that upper bound is a separate entry. The
+For `r = 2` this is the classical Pell construction. Under the abc conjecture no exponent above
+`r/(r-1)` occurs for `k = 2` (de Weger and van de Woestijne; formalized in a separate entry), so the
+bounds for even `r`, `r = 3` and `r = 5` are sharp under abc. The odd-`r` bound for `r ≥ 7` is
+strictly below `r/(r-1)`. The
 main question of Problem 367 (`r = 2`) stays open.
 
 ## Files
