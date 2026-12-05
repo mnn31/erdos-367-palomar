@@ -8,20 +8,19 @@ that for every `k ≥ 2` there are infinitely many `n` with `∏_{n ≤ m < n+k}
 - `θ = 3/2` for `r = 3` and `θ = 5/4` for `r = 5`,
 - `θ = 1 + (r² + 1)/(r(r² - r + 1))` for every odd `r ≥ 5`,
 
-and, assuming the abc conjecture, that no exponent above `r/(r-1)` occurs for `k = 2`. So under abc
-the exponent for `k = 2` is exactly `r/(r-1)` for `r = 3`, `r = 5` and every even `r`. The main
-question of Problem 367 (`r = 2`) stays open.
+For `r = 2` this is the classical Pell construction. Under the abc conjecture these exponents are
+best possible for `k = 2` (de Weger and van de Woestijne); that upper bound is a separate entry. The
+main question of Problem 367 (`r = 2`) stays open.
 
 ## Files
 
-- `Challenge.lean`: the definitions and statements (imports only Mathlib). This is the file to read.
+- `Challenge.lean`: the definition and statements (imports only Mathlib). This is the file to read.
 - `Solution.lean`: the same statements, proved.
 - `Erdos367/`: the proof development.
 - `comparator.json`, `formalization.yaml`: Palomar metadata.
 
 The definitions and statements are copied from
-[formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/367.lean),
-with the abc conjecture written out as the Prop `ABC.abcConjecture`.
+[formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/367.lean).
 
 ## Building
 
